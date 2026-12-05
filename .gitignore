@@ -1,0 +1,9 @@
+node_modules
+dist
+.env
+# Browser profile: holds your Discord authorisation, never commit it
+.profile
+# Sprites made from other people's Discord avatars
+public/sprites/[0-9]*/
+public/sprites/.partial-*
+public/sprites/generated/

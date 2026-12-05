@@ -1,0 +1,35 @@
+{
+  "default": {
+    "idle": {
+      "fps": 2,
+      "frames": [
+        "default/idle-0.svg",
+        "default/idle-1.svg",
+        "default/idle-2.svg",
+        "default/idle-3.svg"
+      ]
+    },
+    "speaking": {
+      "fps": 10,
+      "frames": [
+        "default/speaking-0.svg",
+        "default/speaking-1.svg",
+        "default/speaking-2.svg",
+        "default/speaking-3.svg"
+      ]
+    },
+    "muted": {
+      "fps": 1,
+      "frames": [
+        "default/muted-0.svg"
+      ]
+    },
+    "deafened": {
+      "fps": 1,
+      "frames": [
+        "default/deafened-0.svg"
+      ]
+    }
+  },
+  "users": {}
+}

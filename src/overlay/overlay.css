@@ -1,0 +1,68 @@
+html,
+body {
+  margin: 0;
+  background: transparent;
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.actor {
+  position: absolute;
+  width: var(--size);
+  transform: translate(-50%, -50%);
+  transition: left 0.4s, top 0.4s;
+}
+
+.presence {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sprite {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.name {
+  font: 600 16px system-ui;
+  color: white;
+  text-shadow: 0 0 4px black, 0 0 2px black;
+  white-space: nowrap;
+}
+
+.layout-list .actor {
+  width: auto;
+  transform: none;
+}
+
+.layout-list .presence {
+  flex-direction: row;
+  gap: 8px;
+}
+
+.layout-list .sprite {
+  width: var(--size);
+}
+
+.layout-list .name {
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: rgb(30 31 34 / 85%);
+  color: #949ba4;
+  text-shadow: none;
+}
+
+.layout-list [data-speaking='true'] .name {
+  color: white;
+}
+
+.error {
+  font: 16px system-ui;
+  color: #ed4245;
+}
