@@ -18,11 +18,21 @@ export const layouts = {
   /** Spaced evenly around the centre, starting at the top, going clockwise. */
   circle: {
     size: 160,
-    place: (index, count) => {
-      const angle = (index / count) * 2 * Math.PI - Math.PI / 2
-      // vmin for both axes keeps it circular on a widescreen viewport.
-      const offset = (part: number) => `calc(50% + ${(35 * part).toFixed(3)}vmin)`
-      return { left: offset(Math.cos(angle)), top: offset(Math.sin(angle)) }
+    place: (index, count, size) => {
+      if (count === 1) return { left: '50%', top: '50%' }
+      // Start at the top, or at the left for a pair so they sit side by side.
+      const start = count === 2 ? Math.PI : -Math.PI / 2
+      const angle = (index / count) * 2 * Math.PI + start
+      // Sprites are centred on their point, so each radius leaves room for half a
+      // sprite plus a 10% margin (45% of the axis, less size/2). Width and height
+      // are used separately, so on a widescreen viewport the ring becomes an
+      // ellipse that spreads horizontally.
+      const radiusX = `(45vw - ${size / 2}px)`
+      const radiusY = `(45vh - ${size / 2}px)`
+      return {
+        left: `calc(50% + ${radiusX} * ${Math.cos(angle).toFixed(4)})`,
+        top: `calc(50% + ${radiusY} * ${Math.sin(angle).toFixed(4)})`,
+      }
     },
   },
   /** Spread along the bottom edge. */
