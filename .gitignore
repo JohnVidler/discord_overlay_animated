@@ -7,3 +7,6 @@ dist
 public/sprites/[0-9]*/
 public/sprites/.partial-*
 public/sprites/generated/
+
+
+.DS_Store
